@@ -71,6 +71,7 @@ FROM video_games
 WHERE TRIM(Name) = '';
 
 
+
 -- Remove records where Game Name is missing
 -- Name is a critical identifier for game-level analysis
 
@@ -434,7 +435,61 @@ FROM (
     LIMIT 10
 ) AS top_games;
 
+. -- A. Top 3 games in each genre
+WITH game_sales AS (
+    SELECT Genre, Name, SUM(Global_Sales) AS sales
+    FROM video_games
+    GROUP BY Genre, Name
+), ranked AS (
+    SELECT Genre, Name, sales,
+           RANK() OVER (PARTITION BY Genre ORDER BY sales DESC) AS rnk
+    FROM game_sales
+)
+SELECT Genre, Name, ROUND(sales, 2) AS sales, rnk
+FROM ranked
+WHERE rnk <= 3
+ORDER BY Genre, rnk;
 
-/* ============================================================
-   END OF PROJECT
-   ============================================================ */
+-- B. Year-on-year sales growth
+WITH yearly AS (
+    SELECT Year_of_Release AS yr, SUM(Global_Sales) AS sales
+    FROM video_games
+    WHERE Year_of_Release REGEXP '^[0-9]{4}$' AND Year_of_Release <= '2016'
+    GROUP BY Year_of_Release
+)
+SELECT yr, ROUND(sales, 2) AS sales,
+       ROUND((sales - LAG(sales) OVER (ORDER BY yr)) * 100
+             / LAG(sales) OVER (ORDER BY yr), 1) AS yoy_pct
+FROM yearly
+ORDER BY yr;
+
+-- c. Top genre in each region
+WITH regional AS (
+    SELECT 'North America' AS region, Genre, SUM(NA_Sales) AS sales FROM video_games GROUP BY Genre
+    UNION ALL
+    SELECT 'Europe', Genre, SUM(EU_Sales) FROM video_games GROUP BY Genre
+    UNION ALL
+    SELECT 'Japan', Genre, SUM(JP_Sales) FROM video_games GROUP BY Genre
+), ranked AS (
+    SELECT region, Genre, sales,
+           RANK() OVER (PARTITION BY region ORDER BY sales DESC) AS rnk
+    FROM regional
+)
+SELECT region, Genre, ROUND(sales, 2) AS sales
+FROM ranked
+WHERE rnk = 1;
+
+-- D. Publisher market share and cumulative share
+WITH pub AS (
+    SELECT Publisher, SUM(Global_Sales) AS sales
+    FROM video_games
+    GROUP BY Publisher
+)
+SELECT Publisher, ROUND(sales, 2) AS sales,
+       ROUND(sales * 100 / SUM(sales) OVER (), 2) AS share_pct,
+       ROUND(SUM(sales) OVER (ORDER BY sales DESC, Publisher) * 100
+             / SUM(sales) OVER (), 2) AS cumulative_pct
+FROM pub
+ORDER BY sales DESC, Publisher
+LIMIT 10;
+
