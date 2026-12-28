@@ -1,73 +1,186 @@
-# Video Game Sales Analysis (MySQL)
+# 🎮 Video Game Sales & Market Performance Analysis | MySQL
 
-End-to-end SQL analysis of **16,717 video game records** to find which genres, platforms, publishers and regions drive sales.
+##  Project Overview
 
-## Business Questions
-- Which games, genres, platforms and publishers sell the most?
-- How do preferences differ between North America, Europe and Japan?
-- How did sales change across release years?
-- Are higher critic scores associated with higher sales?
-- How concentrated is the market?
+This project focuses on analyzing historical video game sales data using **MySQL** to identify market trends, top-performing games, platform performance, genre popularity, publisher efficiency, and regional sales patterns.
 
-## Dataset
-`Video_Games_Sales_as_at_22_Dec_2016.csv` contains game name, platform, release year, genre, publisher, regional and global sales, critic and user scores, developer and rating. Sales are in **million units**.
+The analysis covers **16,448 records** and uses SQL-based data cleaning, exploratory data analysis (EDA), aggregations, CTEs, and window functions to answer business-driven questions and generate meaningful insights.
 
-## Tools and SQL Skills
-MySQL 8 and MySQL Workbench. Data cleaning, type conversion, aggregations, `GROUP BY` / `HAVING`, `CASE`, subqueries, CTEs and window functions (`RANK`, `LAG`, `SUM() OVER`).
+##  Business Objectives
 
-## Data Cleaning
-- Removed records with a missing game name
-- Converted blank and unavailable values to `NULL`
-- Converted year, score and count columns to numeric types
-- Validated row counts and `NULL` values after cleaning
+The main objective is to understand historical video game market performance by answering key business questions:
 
-## Key Findings
+- Which games generated the highest global sales?
+- Which platforms and genres performed best?
+- Which publishers generated the highest sales?
+- Which publishers achieved the highest average sales per game?
+- How do gaming preferences differ across regions?
+- How have global sales changed over the years?
+- Is there an association between critic scores and game sales?
+- How concentrated are sales among the top-performing games?
 
-| Area | Finding |
+## 📂 Dataset
+
+**Dataset:** Video Games Sales as of December 22, 2016
+
+**Total Records:** 16,448 (after cleaning)
+
+**Key Columns:**
+- Name – Video game title
+- Platform – Gaming platform
+- Year_of_Release – Release year
+- Genre – Game category
+- Publisher – Game publisher
+- NA_Sales – North American sales
+- EU_Sales – European sales
+- JP_Sales – Japanese sales
+- Other_Sales – Other regions' sales
+- Global_Sales – Worldwide sales
+- Critic_Score – Professional critic rating
+- User_Score – User rating
+
+*Note: Sales values are measured in millions of units.*
+
+##  Tools & Technologies
+
+- **Database:** MySQL
+- **SQL Environment:** MySQL Workbench
+- **Language:** SQL
+- **Dataset Format:** CSV
+
+##  Project Workflow
+
+1. Database creation and dataset import.
+2. Data inspection and structure validation.
+3. Identification and treatment of missing values.
+4. Data type conversion and transformation.
+5. Post-cleaning validation.
+6. Exploratory data analysis using SQL.
+7. Business performance analysis.
+8. Insights and business recommendations.
+
+##  Data Cleaning & Preparation
+
+Performed data cleaning using SQL queries:
+
+- Inspected records and column data types using `DESCRIBE`.
+- Identified blank and missing values.
+- Converted blank values into `NULL` where appropriate.
+- Converted `Critic_Count` and `User_Count` into integer data types.
+- Converted `Critic_Score` into a decimal data type.
+- Removed records with missing game names.
+- Validated the cleaned dataset using record counts and NULL checks.
+
+##  SQL Analysis & Business Questions
+
+The project covers the following analytical areas:
+
+| Analysis Area | Business Objective |
 |---|---|
-| Market | 8,917.88M units sold. North America 4,400.84M, Europe 2,424.14M, Japan 1,297.40M, Other 791.26M |
-| Top game | Wii Sports (82.53M), followed by Super Mario Bros. (40.24M) |
-| Genre | Action 1,745.27M, Sports 1,332.00M, Shooter 1,052.94M, Role-Playing 934.40M |
-| Region | Action leads in North America and Europe; Role-Playing leads in Japan |
-| Platform | PS2 has the highest total (1,255.64M); Game Boy has the highest average per title (2.61M, minimum 50 titles) |
-| Publisher | Nintendo leads in total (1,788.81M) and average per title (2.53M, minimum 50 titles) |
-| Publisher share | Top 5 publishers hold 52.9% of sales; Nintendo alone holds 20.1% |
-| Trend | Sales by release year peaked in 2008 (671.79M) |
-| Concentration | The top 10 entries (game and platform) account for 4.13% of sales |
+| Global Sales Analysis | Understand overall market performance |
+| Top-Selling Games | Identify highest-revenue titles by sales volume |
+| Platform Performance | Compare gaming platforms |
+| Genre Analysis | Identify popular game categories |
+| Publisher Performance | Evaluate publisher sales |
+| Publisher Efficiency | Compare average sales per game |
+| Regional Analysis | Understand geographical preferences |
+| Year-wise Trends | Track historical sales performance |
+| Platform Leadership | Compare platforms across release years |
+| Critic Score Analysis | Explore rating and sales associations |
+| Sales Concentration | Measure the contribution of top-selling games |
+| Advanced SQL Analysis | Apply ranking, CTEs and window functions |
 
-### Critic Score vs Sales
+## 💡 Key Business Insights
 
-| Critic score | Average sales per title |
-|---|---:|
-| 90 and above | 2.83M |
-| 75 to below 90 | 1.00M |
-| 60 to below 75 | 0.43M |
-| Below 60 | 0.27M |
+**1. Global Market Performance**
+- Total global sales reached approximately 8,818.92 million units.
+- North America was the largest regional market.
 
-Higher scores are associated with higher sales. This does not prove that scores cause sales.
+**2. Top-Selling Game**
+- Wii Sports recorded the highest global sales at 82.53 million units.
 
-## Recommendations
-1. **Plan by region:** prioritise Role-Playing titles for Japan and Action titles for North America and Europe.
-2. **Invest in quality:** allow time for testing and polish, since well-reviewed titles tend to sell more.
-3. **Look beyond totals:** compare average sales per title when assessing platforms and publishers.
-4. **Choose partners carefully:** smaller studios can evaluate large publishers for market reach.
+**3. Platform Performance**
+- PlayStation 2 (PS2) led platforms with 1,233.46 million units in global sales.
 
-## Limitations
-- The data ends in December 2016 and does not describe today's market.
-- Later years may be incomplete, so the decline after 2008 should be read with caution.
-- Records without a release year are excluded from year-wise analysis.
+**4. Genre Performance**
+- Action was the leading genre with 1,717.63 million units in global sales.
 
-## How to Run
-1. Create the `video_game` database and import the CSV into a table named `video_games`.
-2. Run `video-game-sales-analysis.sql` section by section in MySQL Workbench.
+**5. Publisher Performance**
+- Nintendo recorded the highest publisher sales at 1,786.72 million units.
 
-## Project Files
+**6. Regional Preferences**
+- Action and Sports performed strongly in North America and Europe.
+- Role-Playing games showed particularly strong performance in Japan.
+
+**7. Historical Sales Trends**
+- The dataset recorded its highest annual global sales in 2008, at 671.79 million units.
+
+**8. Critic Score Analysis**
+- Games with higher critic scores showed higher average sales in the analyzed dataset. This indicates an association, not causation.
+
+**9. Sales Concentration**
+- The top 10 best-selling games contributed approximately 4.17% of total global sales.
+
+##  Advanced SQL Concepts Applied
+
+- Aggregate Functions: `SUM()`, `AVG()`, `COUNT()`
+- Conditional Logic: `CASE WHEN`
+- Filtering and Grouping: `WHERE`, `GROUP BY`, `HAVING`
+- Data Cleaning: `TRIM()`, `IS NULL`, `UPDATE`, `DELETE`
+- Subqueries
+- Common Table Expressions (CTEs)
+- Window Functions: `RANK()`, `LAG()`
+- `PARTITION BY`
+- `UNION ALL`
+- Cumulative Sales and Market Share Calculations
+
+##  Business Recommendations
+
+Based on the historical analysis:
+
+1. Consider regional gaming preferences when planning market strategies.
+2. Evaluate platform-specific genre performance before prioritizing game development.
+3. Compare average sales per game alongside total publisher sales to understand portfolio efficiency.
+4. Monitor historical genre and platform trends when evaluating market opportunities.
+5. Consider critic reception as one of several indicators when studying game performance.
+
+##  Repository Structure
+
 ```text
 video-game-sales-analysis/
-├── README.md
+│
 ├── Video_Games_Sales_as_at_22_Dec_2016.csv
-└── video-game-sales-analysis.sql
+│
+├── video-game-sales-analysis.sql
+│
+└── README.md
 ```
 
-## Author
-**Nikhil Khamgal** | [GitHub](https://github.com/nikhil-khamgal)
+##  How to Run the Project
+
+1. Clone or download this repository.
+2. Open MySQL Workbench.
+3. Create or select the `video_game` database.
+4. Import the CSV dataset into a table named `video_games`.
+5. Open `video-game-sales-analysis.sql`.
+6. Execute the SQL sections in sequence.
+7. Review the business analysis queries and their outputs.
+
+##  Skills Demonstrated
+
+- SQL Data Cleaning
+- Exploratory Data Analysis
+- Business Problem Solving
+- Sales Performance Analysis
+- Data Aggregation
+- Window Functions
+- Market and Regional Analysis
+- Data Interpretation
+
+
+
+[GitHub Profile](https://github.com/nikhil-khamgal)
+
+---
+
+*This project was developed as part of my Data Analytics portfolio to strengthen my practical SQL and business analysis skills.*
